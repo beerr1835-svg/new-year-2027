@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>สุขสันต์วันปีใหม่ 2027 🎆</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Kanit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background: radial-gradient(circle at 75% 18%, #1d2b44 0%, #0d1322 45%, #07090f 100%);
+            color: #fff;
+            min-height: 100dvh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            padding: 16px;
+        }
+        canvas#bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .music-toggle {
+            position: fixed;
+            top: 14px;
+            right: 14px;
+            z-index: 30;
+            background: rgba(18, 24, 40, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            color: #ffd700;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+            transition: transform 0.15s;
+        }
+        .music-toggle:active {
+            transform: scale(0.93);
+        }
+        .container {
+            background: rgba(15, 20, 34, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 26px;
+            padding: 24px 20px;
+            width: 100%;
+            max-width: 400px;
+            max-height: 90dvh;
+            overflow-y: auto;
+            text-align: center;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65), 0 0 28px rgba(255, 215, 0, 0.14);
+            z-index: 10;
+            position: relative;
+            animation: cardPop 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes cardPop {
+            from { opacity: 0; transform: translateY(24px) scale(0.93); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .step-bar {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 16px;
+        }
+        .step-seg {
+            height: 4px;
+            flex: 1;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.16);
+        }
+        .step-seg.active {
+            background: linear-gradient(90deg, #ffd700, #ff9a9e);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+        }
+        h1 {
+            font-size: clamp(22px, 5.8vw, 26px);
+            background: linear-gradient(90deg, #ffd700, #fff4c2, #ff9a9e, #ffd700);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3.5s linear infinite;
+            margin-bottom: 8px;
+        }
+        @keyframes shimmer {
+            to { background-position: 220% center; }
+        }
+        h2 {
+            font-size: clamp(18px, 5vw, 21px);
+            color: #ff9a9e;
+            margin-bottom: 10px;
+        }
+        p {
+            font-size: 15px;
+            line-height: 1.65;
+            color: #f1f1f1;
+            margin-bottom: 12px;
+        }
+        .day-counter {
+            display: inline-block;
+            font-size: 12px;
+            color: #ffeaa7;
+            background: rgba(255, 215, 0, 0.12);
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        .hero-icon {
+            font-size: 60px;
+            margin: 6px 0 10px;
+            display: inline-block;
+            filter: drop-shadow(0 0 16px rgba(255, 215, 0, 0.45));
+        }
+        .gift-anim {
+            animation: giftWiggle 2.2s ease-in-out infinite;
+        }
+        @keyframes giftWiggle {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            15% { transform: translateY(-8px) rotate(-8deg) scale(1.06); }
+            30% { transform: translateY(-8px) rotate(8deg) scale(1.06); }
+            45% { transform: translateY(-4px) rotate(-4deg) scale(1.02); }
+            60% { transform: translateY(0) rotate(0deg) scale(1); }
+        }
+        .lock-anim {
+            animation: lockPulse 1.6s ease-in-out infinite;
+        }
+        @keyframes lockPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.09) rotate(-3deg); }
+        }
+        .countdown-box {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin: 14px 0 18px;
+        }
+        .time-unit {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            border-radius: 14px;
+            padding: 10px 4px;
+        }
+        .time-num {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffd700;
+            display: block;
+        }
+        .time-label {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.72);
+        }
+        .quiz-box {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            border-radius: 18px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+        .quiz-input {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            background: rgba(9, 13, 24, 0.8);
+            color: #fff;
+            font-size: 15px;
+            text-align: center;
+            outline: none;
+            margin-bottom: 10px;
+        }
+        .quiz-input:focus {
+            border-color: #ffd700;
+            box-shadow: 0 0 12px rgba(255, 215, 0, 0.25);
+        }
+        .quiz-feedback {
+            font-size: 13px;
+            min-height: 20px;
+            color: #ffeaa7;
+            margin-top: 6px;
+        }
+        .shake {
+            animation: shakeAnim 0.35s ease;
+        }
+        @keyframes shakeAnim {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-7px); }
+            75% { transform: translateX(7px); }
+        }
+        .choice-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin: 10px 0;
+        }
+        .choice-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            color: #fff;
+            padding: 10px 8px;
+            border-radius: 14px;
+            font-size: 13.5px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .choice-btn.selected {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+            border-color: #ffd700;
+            font-weight: 600;
+        }
+        .runaway-arena {
+            position: relative;
+            width: 100%;
+            height: 110px;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .miss-slider {
+            width: 100%;
+            accent-color: #ff6b81;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+        .slider-val {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ffd700;
+        }
+        .scratch-wrap {
+            position: relative;
+            width: 100%;
+            height: 148px;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            background: linear-gradient(135deg, #2b1d3a, #17233b);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            margin: 10px 0 12px;
+        }
+        .scratch-prize {
+            font-size: 17px;
+            font-weight: 700;
+            color: #ffd700;
+            margin-bottom: 4px;
+        }
+        .scratch-sub {
+            font-size: 13px;
+            color: #ffe8ea;
+        }
+        canvas#scratch-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+            cursor: grab;
+        }
+        .charge-bar-bg {
+            width: 100%;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 99px;
+            overflow: hidden;
+            margin: 10px 0;
+            border: 1px solid rgba(255, 215, 0, 0.35);
+        }
+        .charge-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff6b81, #ffd700);
+            transition: width 0.2s ease;
+        }
+        .game-hud {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #ffeaa7;
+            margin-bottom: 8px;
+        }
+        .lantern-pad {
+            position: relative;
+            width: 100%;
+            height: 215px;
+            border-radius: 20px;
+            border: 1px dashed rgba(255, 215, 0, 0.45);
+            background: linear-gradient(180deg, rgba(255, 215, 0, 0.05) 0%, rgba(255, 142, 83, 0.16) 100%);
+            overflow: hidden;
+            margin-bottom: 12px;
+            touch-action: none;
+            user-select: none;
+        }
+        .pad-arrow {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 12px;
+            color: rgba(255, 234, 167, 0.85);
+            pointer-events: none;
+        }
+        .drag-lantern {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 56px;
+            cursor: grab;
+            filter: drop-shadow(0 0 18px rgba(255, 180, 70, 0.85));
+            transition: filter 0.2s ease;
+        }
+        .drag-lantern.dragging {
+            cursor: grabbing;
+            filter: drop-shadow(0 0 28px rgba(255, 225, 120, 1));
+        }
+        .flying-lantern {
+            position: fixed;
+            font-size: 46px;
+            z-index: 25;
+            pointer-events: none;
+            filter: drop-shadow(0 0 22px rgba(255, 175, 65, 0.95));
+            animation: lanternAscend 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes lanternAscend {
+            0% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+            60% { transform: translate(calc(-50% + 18px), -55vh) scale(0.85); opacity: 0.95; }
+            100% { transform: translate(calc(-50% - 12px), -110vh) scale(0.5); opacity: 0; }
+        }
+        .wish-card {
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 215, 0, 0.05));
+            border-radius: 18px;
+            padding: 16px;
+            text-align: left;
+            font-size: 14.5px;
+            line-height: 1.75;
+            min-height: 155px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            border-left: 4px solid #ffd700;
+            white-space: pre-line;
+        }
+        .wish-badge {
+            display: inline-block;
+            font-size: 12px;
+            color: #ffd700;
+            background: rgba(255, 215, 0, 0.14);
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+        .random-note {
+            background: rgba(255, 107, 129, 0.14);
+            border: 1px dashed rgba(255, 154, 158, 0.55);
+            border-radius: 14px;
+            padding: 10px 12px;
+            font-size: 13.5px;
+            color: #ffe8ea;
+            margin-bottom: 14px;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+            color: #fff;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 50px;
+            font-size: 14.5px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(255, 107, 107, 0.4);
+            transition: transform 0.15s ease;
+        }
+        .btn:active {
+            transform: scale(0.94);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            box-shadow: none;
+            padding: 9px 15px;
+            font-size: 13.5px;
+        }
+        .btn-gold {
+            background: linear-gradient(45deg, #f6b93b, #e58e26);
+            box-shadow: 0 5px 15px rgba(246, 185, 59, 0.35);
+            color: #111;
+        }
+        .hint-text {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.62);
+            margin-top: 10px;
+            animation: pulse 2.2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.45; }
+            50% { opacity: 0.95; }
+        }
+        .hidden {
+            display: none !important;
+        }
+        .floating-item {
+            position: fixed;
+            bottom: -30px;
+            font-size: 24px;
+            animation: floatUp 3.6s ease-out forwards;
+            z-index: 20;
+            pointer-events: none;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.85) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-106vh) scale(1.55) rotate(22deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgm" src="until-i-found-you.mp3" loop preload="auto"></audio>
+    <button class="music-toggle" id="music-btn" onclick="toggleMusic()">🎵 เปิดเพลงคลอ</button>
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- หน้าล็อกก่อนเที่ยงคืน -->
+    <div class="container hidden" id="locked-page">
+        <h1>⏳ ยังไม่ปีใหม่รอก่อนน้า</h1>
+        <div class="hero-icon lock-anim">🔒</div>
+        <p>ของขวัญปีใหม่ 2027 ยังไม่ปลดล็อกนะ<br>รอเคาท์ดาวน์พร้อมกันก่อนค่อยเปิดดู 🎆</p>
+        <div class="countdown-box">
+            <div class="time-unit"><span class="time-num" id="cd-days">00</span><span class="time-label">วัน</span></div>
+            <div class="time-unit"><span class="time-num" id="cd-hours">00</span><span class="time-label">ชม.</span></div>
+            <div class="time-unit"><span class="time-num" id="cd-mins">00</span><span class="time-label">นาที</span></div>
+            <div class="time-unit"><span class="time-num" id="cd-secs">00</span><span class="time-label">วิ</span></div>
+        </div>
+        <button class="btn btn-secondary" onclick="burstPreview()">ลองแตะจุดพลุรอ 🎇</button>
+        <div class="hint-text">ถึง 00:00 ของปี 2027 แล้วพลุจะจุดอัตโนมัติ</div>
+    </div>
+
+    <!-- ด่าน 1: คำถามวันครบรอบ -->
+    <div class="container hidden" id="page-1">
+        <div class="step-bar"></div>
+        <div class="day-counter" id="love-days">💖 อยู่ด้วยกันมาแล้ว ... วัน</div>
+        <h1>✨ สุขสันต์วันปีใหม่ 2027 ✨</h1>
+        <div class="hero-icon gift-anim">🎁</div>
+        <div class="quiz-box" id="quiz-box">
+            <p style="margin-bottom: 10px;">ด่านที่ 1: <b>วันครบรอบของเราคือวันไหน?</b></p>
+            <input type="text" class="quiz-input" id="anniv-input" value="" placeholder="พิมพ์ วว/ดด/ปป" autocomplete="off" spellcheck="false">
+            <div class="btn-group">
+                <button class="btn" onclick="checkAnnivAnswer()">ตอบคำถาม 💌</button>
+                <button class="btn btn-secondary" onclick="showHint()">ใบ้หน่อย</button>
+            </div>
+            <div class="quiz-feedback" id="quiz-feedback"></div>
+        </div>
+        <div class="hint-text">💡 มีทั้งหมด 10 ด่าน ลากนิ้วบนจอจะมีดาวตามมือ</div>
+    </div>
+
+    <!-- ด่าน 2: เป้าหมายปี 2027 -->
+    <div class="container hidden" id="page-2">
+        <div class="step-bar"></div>
+        <h2>🎯 ด่านที่ 2: เป้าหมายปี 2027</h2>
+        <div class="quiz-box">
+            <p style="margin-bottom: 8px; font-size: 14px;">ปีนี้แค่อยากให้เกิดอะไรขึ้นกับเรามากสุด?</p>
+            <div class="choice-grid">
+                <button class="choice-btn" onclick="selectChoice(this, 'choice-feedback', 'เที่ยวเปิดโลกให้ฉ่ำ 🌃')">🌃 ได้เที่ยวด้วยกัน</button>
+                <button class="choice-btn" onclick="selectChoice(this, 'choice-feedback', 'กินของอร่อยแบบไม่ต้องเกรงใจ 🍜')">🍜 กินของอร่อย</button>
+                <button class="choice-btn" onclick="selectChoice(this, 'choice-feedback', 'สุขภาพแข็งแรงทั้งคู่ 💪')">💪 สุขภาพดี</button>
+                <button class="choice-btn" onclick="selectChoice(this, 'choice-feedback', 'การงานปังเงินเข้าไม่พัก 💸')">💸 การงานปัง</button>
+            </div>
+            <div class="quiz-feedback" id="choice-feedback">เลือก 1 ข้อแล้วไปต่อ</div>
+        </div>
+        <button class="btn" onclick="goToPage(3)">ไปด่านที่ 3 ➡</button>
+    </div>
+
+    <!-- ด่าน 3: คำถามกวนๆ ปุ่มหนี -->
+    <div class="container hidden" id="page-3">
+        <div class="step-bar"></div>
+        <h2>😏 ด่านที่ 3: ตอบให้ตรงใจ</h2>
+        <div class="quiz-box">
+            <p style="font-size: 15px; margin-bottom: 6px;"><b>ถามจริง... น็อตน่ารักไหม?</b></p>
+            <div class="runaway-arena" id="runaway-arena">
+                <button class="btn" onclick="goToPage(4)">น่ารักมาก 💖</button>
+                <button class="btn btn-secondary" id="no-btn" onmouseenter="moveNoBtn()" onclick="moveNoBtn()">ไม่น่ารัก 😝</button>
+            </div>
+            <div class="quiz-feedback" id="runaway-feedback">ลองกดปุ่ม "ไม่น่ารัก" ดูสิ ถ้ากดโดนนะ!</div>
+        </div>
+    </div>
+
+    <!-- ด่าน 4: คำถามกวนๆ ใครง้อเก่ง -->
+    <div class="container hidden" id="page-4">
+        <div class="step-bar"></div>
+        <h2>🤣 ด่านที่ 4: ข้อกล่าวหาประจำปี</h2>
+        <div class="quiz-box">
+            <p style="margin-bottom: 8px; font-size: 14px;">เวลางอนกัน <b>ใครง้อเก่งที่สุด?</b></p>
+            <div class="choice-grid">
+                <button class="choice-btn" onclick="selectChoice(this, 'tease-feedback', 'ถูกใจ! น็อตง้อเก่งสุดอยู่แล้ว 😌')">😎 น็อตไงจะใคร</button>
+                <button class="choice-btn" onclick="selectChoice(this, 'tease-feedback', 'โอเค ยอมให้ปามนิดนึงก็ได้ 🤭')">🙈 ปามเองแหละ</button>
+                <button class="choice-btn" onclick="selectChoice(this, 'tease-feedback', 'เซฟโซนเก่งมาก 😂')">🤝 พอๆ กัน</button>
+                <button class="choice-btn" onclick="selectChoice(this, 'tease-feedback', 'ของกินคือคำตอบที่แท้จริง 🍟')">🍟 ของกินช่วยง้อ</button>
+            </div>
+            <div class="quiz-feedback" id="tease-feedback">ห้ามโกหกนะ!</div>
+        </div>
+        <button class="btn" onclick="goToPage(5)">ไปด่านที่ 5 ➡</button>
+    </div>
+
+    <!-- ด่าน 5: แถบวัดความคิดถึง -->
+    <div class="container hidden" id="page-5">
+        <div class="step-bar"></div>
+        <h2>💓 ด่านที่ 5: วัดระดับความคิดถึง</h2>
+        <div class="quiz-box">
+            <p style="font-size: 14px;">วันนี้ปามคิดถึงน็อตกี่เปอร์เซ็นต์?</p>
+            <div class="slider-val" id="slider-val">50%</div>
+            <input type="range" min="0" max="100" value="50" class="miss-slider" id="miss-slider" oninput="updateSlider(this.value)">
+            <div class="quiz-feedback" id="slider-feedback">ลากให้เกิน 80% ถึงจะไปต่อได้นะ!</div>
+        </div>
+        <button class="btn" id="slider-next-btn" onclick="goToPage(6)" disabled style="opacity: 0.55;">ยังไม่ถึง 80% เลยนะ 🔒</button>
+    </div>
+
+    <!-- ด่าน 6: ขูดการ์ดลับ -->
+    <div class="container hidden" id="page-6">
+        <div class="step-bar"></div>
+        <h2>🎟️ ด่านที่ 6: ขูดการ์ดลับ</h2>
+        <p style="font-size: 13.5px; margin-bottom: 6px;">ใช้นิ้วหรือเมาส์ขูดแผ่นสีทองเพื่อเปิดของขวัญพิเศษ</p>
+        <div class="scratch-wrap">
+            <div class="scratch-prize">🎫 คูปองตามใจ 1 สิทธิ์</div>
+            <div class="scratch-sub">ใช้ได้ตลอดปี 2027 (ห้ามงอแงตอนน็อตขอ)</div>
+            <canvas id="scratch-canvas"></canvas>
+        </div>
+        <div class="btn-group" style="margin-bottom: 10px;">
+            <button class="btn btn-secondary" onclick="initScratchCard()">ขูดใหม่</button>
+            <button class="btn" id="to-charge-btn" onclick="goToPage(7)" disabled style="opacity: 0.55;">ขูดให้เปิดการ์ดก่อนนะ 🔒</button>
+        </div>
+    </div>
+
+    <!-- ด่าน 7: ชาร์จพลังรักปี 2027 -->
+    <div class="container hidden" id="page-7">
+        <div class="step-bar"></div>
+        <h2>🔋 ด่านที่ 7: ชาร์จพลังรัก 2027</h2>
+        <div class="quiz-box">
+            <p style="font-size: 14px;">กดปุ่มหัวใจรัวๆ ให้หลอดพลังเต็ม 100%</p>
+            <div class="charge-bar-bg">
+                <div class="charge-bar-fill" id="charge-fill"></div>
+            </div>
+            <div class="quiz-feedback" id="charge-text">พลังรักตอนนี้: 0%</div>
+            <div style="margin-top: 10px;">
+                <button class="btn" onclick="pumpLove()">💖 กดชาร์จพลัง!</button>
+            </div>
+        </div>
+        <button class="btn" id="to-buffet-btn" onclick="goToPage(8)" disabled style="opacity: 0.55;">ชาร์จให้เต็มก่อนนะ 🔒</button>
+    </div>
+
+    <!-- ด่าน 8: เปิดกล่องสุ่มของขวัญ 3 กล่อง -->
+    <div class="container hidden" id="page-8">
+        <div class="step-bar"></div>
+        <h2>🎁 ด่านที่ 8: เปิดกล่องอวยพร</h2>
+        <p style="font-size: 13.5px; margin-bottom: 8px;">แตะเปิดกล่องให้ครบ 3 กล่อง</p>
+        <div class="choice-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <button class="choice-btn" onclick="openBox(this, 'กอดแน่นๆ 1 ที 🤗')">📦 กล่อง 1</button>
+            <button class="choice-btn" onclick="openBox(this, 'เลี้ยงขนม 1 มื้อ 🍰')">📦 กล่อง 2</button>
+            <button class="choice-btn" onclick="openBox(this, 'ไม่นอยด์น็อต 1 วัน ✨')">📦 กล่อง 3</button>
+        </div>
+        <div class="quiz-feedback" id="box-feedback">เปิดแล้ว 0 / 3 กล่อง</div>
+        <button class="btn" id="to-lantern-btn" onclick="goToPage(9)" disabled style="opacity: 0.55; margin-top: 8px;">เปิดให้ครบ 3 กล่องก่อนนะ 🔒</button>
+    </div>
+
+    <!-- ด่าน 9: ปล่อยโคมลอยแบบลากจริง -->
+    <div class="container hidden" id="page-9">
+        <div class="step-bar"></div>
+        <h2>🏮 ด่านที่ 9: ปล่อยโคมลอยขอพร</h2>
+        <p style="font-size: 13.5px; margin-bottom: 8px;"><b>กดค้างที่โคมแล้วลากขึ้นด้านบน</b> เพื่อปล่อยขึ้นฟ้าจริง</p>
+        <div class="game-hud">
+            <span>✨ ปล่อยแล้ว: <b id="lantern-num">0</b> / 5 ดวง</span>
+            <button class="btn btn-secondary" style="padding: 4px 10px; font-size: 12px;" onclick="resetLanternStage()">เริ่มใหม่</button>
+        </div>
+        <div class="lantern-pad" id="lantern-pad">
+            <div class="pad-arrow">⬆ ลากโคมขึ้นด้านบนเพื่อปล่อย ⬆</div>
+            <div class="drag-lantern" id="drag-lantern">🏮</div>
+        </div>
+        <button class="btn" id="to-wish-btn" onclick="goToPage(10)" disabled style="opacity: 0.55;">ปล่อยให้ครบ 5 ดวงก่อนนะ 🔒</button>
+    </div>
+
+    <!-- หน้า 10: คำอวยพร + กล่องสุ่มคำหวาน -->
+    <div class="container hidden" id="page-10">
+        <div class="step-bar"></div>
+        <h1>🎆 สุขสันต์วันปีใหม่ 2027 🎆</h1>
+        <div class="wish-card">
+            <span class="wish-badge">ถึง <span id="partner-name">ปาม</span> ✨</span>
+            <div id="typewriter-text"></div>
+        </div>
+        <div class="random-note" id="random-note">กดปุ่มสีทองด้านล่างเพื่อสุ่มข้อความพิเศษ 💖</div>
+        <div class="btn-group">
+            <button class="btn btn-gold" onclick="pickRandomNote()">🎲 สุ่มข้อความลับ</button>
+            <button class="btn" id="love-btn" onclick="sendLove()">ส่งใจ + โปรยฉลอง 🎉</button>
+            <button class="btn btn-secondary" onclick="goToPage(1)">เล่นใหม่อีกรอบ</button>
+        </div>
+        <div class="hint-text">แตะที่ว่างบนจอเพื่อจุดพลุรูปหัวใจฉลองปีใหม่ 💗</div>
+    </div>
+
+    <script>
+        const TOTAL_PAGES = 10;
+        const NEW_YEAR_TARGET = new Date("2027-01-01T00:00:00+07:00").getTime();
+        const START_LOVE_DATE = new Date("2026-12-11T00:00:00+07:00").getTime();
+        const FORCE_LOCK_PREVIEW = false;
+        const FORCE_UNLOCK_PREVIEW = false; // ล็อกเวลาจริงจนถึง 00:00 ปี 2027
+
+        for (let p = 1; p <= TOTAL_PAGES; p++) {
+            const bar = document.querySelector(`#page-${p} .step-bar`);
+            if (bar) {
+                bar.innerHTML = "";
+                for (let s = 1; s <= TOTAL_PAGES; s++) {
+                    const seg = document.createElement("div");
+                    seg.className = "step-seg" + (s <= p ? " active" : "");
+                    bar.appendChild(seg);
+                }
+            }
+        }
+
+        const wishMessage =
+`สุขสันต์วันปีใหม่ 2027 นะปาม 🎆
+ขอบคุณที่อยู่ข้างกันมาตลอดทั้งปี ไม่ว่าจะเหนื่อยหรือยิ้มด้วยกันแค่ไหน ก็ดีใจเสมอที่มีปาม
+
+ขอให้ปีนี้เป็นปีที่ใจดีกับปามมากๆ สุขภาพแข็งแรง การงานราบรื่น สมหวังทุกอย่างที่ตั้งใจไว้ และขอให้ยังมีน็อตอยู่ข้างๆ ในทุกเทศกาลนะ 💕`;
+
+        const sweetNotes = [
+            "ขอบคุณที่ยิ้มให้กันในวันที่เหนื่อยที่สุดนะ 🤍",
+            "ปี 2027 นี้ขอให้ปามได้กินของอร่อยๆ ทุกมื้อเลย 🍰",
+            "รักรอยยิ้มของปามมากๆ เลยนะ อย่ายิ้มน้อยลงล่ะ 😊",
+            "ไม่ว่าจะวันไหน น็อตก็ยังอยู่ข้างปามเหมือนเดิมนะ 🎆",
+            "ขอให้ปีนี้เป็นปีที่ทุกความฝันของปามค่อยๆ เป็นจริง ✨"
+        ];
+
+        const loveDays = Math.max(1, Math.floor((Date.now() - START_LOVE_DATE) / 86400000));
+        document.getElementById("love-days").innerText = `💖 อยู่ด้วยกันมาแล้ว ${loveDays} วัน`;
+
+        /* ด่าน 1: คำถามวันครบรอบ */
+        const acceptedAnswers = ["11/12/69", "11/12/2569", "11/12/2026", "11-12-69", "11-12-2569", "11-12-2026"];
+        function showHint() { document.getElementById("quiz-feedback").innerText = "ใบ้ให้: 11 / 12 / ?? (ปี พ.ศ. 2 หลัก)"; }
+        function checkAnnivAnswer() {
+            const raw = document.getElementById("anniv-input").value.trim().replace(/\s+/g, "");
+            const feedback = document.getElementById("quiz-feedback");
+            const quizBox = document.getElementById("quiz-box");
+            if (acceptedAnswers.includes(raw)) {
+                feedback.innerText = "ถูกต้อง! ไปต่อด่าน 2 กันเลย 💖";
+                launchFirework(cw * 0.5, ch * 0.35, true);
+                spawnConfetti(30);
+                setTimeout(() => goToPage(2), 600);
+            } else {
+                feedback.innerText = "ยังไม่ตรงนะ ลองดูอีกทีสิ 🥺";
+                quizBox.classList.remove("shake"); void quizBox.offsetWidth; quizBox.classList.add("shake");
+            }
+        }
+
+        /* เลือกช้อยส์ ด่าน 2 และ 4 */
+        function selectChoice(btn, feedbackId, text) {
+            btn.parentElement.querySelectorAll(".choice-btn").forEach((b) => b.classList.remove("selected"));
+            btn.classList.add("selected");
+            document.getElementById(feedbackId).innerText = text;
+            launchFirework(cw * 0.5, ch * 0.25, true);
+        }
+
+        /* ด่าน 3: ปุ่มวิ่งหนี */
+        const runawayMsgs = ["กดไม่โดนหรอก 😝", "ว้ายย หนีก่อนนะ", "กด 'น่ารักมาก' เถอะน่า", "ยอมแพ้ซะดีๆ 😏"];
+        function moveNoBtn() {
+            const btn = document.getElementById("no-btn");
+            const arena = document.getElementById("runaway-arena");
+            const maxX = Math.max(0, arena.clientWidth - btn.offsetWidth - 10);
+            const maxY = Math.max(0, arena.clientHeight - btn.offsetHeight - 10);
+            btn.style.position = "absolute";
+            btn.style.left = Math.random() * maxX + "px";
+            btn.style.top = Math.random() * maxY + "px";
+            document.getElementById("runaway-feedback").innerText = runawayMsgs[Math.floor(Math.random() * runawayMsgs.length)];
+        }
+
+        /* ด่าน 5: Slider ความคิดถึง */
+        function updateSlider(val) {
+            const num = Number(val);
+            document.getElementById("slider-val").innerText = num + "%";
+            const fb = document.getElementById("slider-feedback");
+            const btn = document.getElementById("slider-next-btn");
+            if (num >= 80) {
+                fb.innerText = num === 100 ? "เต็มร้อยไปเลย น่ารักที่สุด! 💖" : "เกิน 80% แล้ว ไปต่อได้!";
+                btn.disabled = false; btn.style.opacity = "1"; btn.innerText = "ไปด่านที่ 6 (ขูดการ์ด) 🎟️";
+            } else {
+                fb.innerText = num < 40 ? "น้อยไปมั้ยเนี่ย 🥺 ลากเพิ่มอีก!" : "อีกนิดเดียว ลากให้เกิน 80% นะ";
+                btn.disabled = true; btn.style.opacity = "0.55"; btn.innerText = "ยังไม่ถึง 80% เลยนะ 🔒";
+            }
+        }
+
+        /* ด่าน 6: ขูดการ์ดลับ */
+        let scratchRevealed = false;
+        function initScratchCard() {
+            const sc = document.getElementById("scratch-canvas");
+            const sctx = sc.getContext("2d");
+            const btn = document.getElementById("to-charge-btn");
+            scratchRevealed = false;
+            sc.style.opacity = "1";
+            btn.disabled = true; btn.style.opacity = "0.55"; btn.innerText = "ขูดให้เปิดการ์ดก่อนนะ 🔒";
+
+            requestAnimationFrame(() => {
+                sc.width = sc.clientWidth || 340;
+                sc.height = sc.clientHeight || 148;
+                const grad = sctx.createLinearGradient(0, 0, sc.width, sc.height);
+                grad.addColorStop(0, "#ffd700"); grad.addColorStop(0.5, "#e5a93c"); grad.addColorStop(1, "#ff9a9e");
+                sctx.globalCompositeOperation = "source-over";
+                sctx.fillStyle = grad; sctx.fillRect(0, 0, sc.width, sc.height);
+                sctx.fillStyle = "#181d2c"; sctx.font = "600 15px Kanit, sans-serif"; sctx.textAlign = "center";
+                sctx.fillText("✨ ขูดตรงนี้เพื่อเปิดคูปอง ✨", sc.width / 2, sc.height / 2 + 5);
+            });
+
+            let drawing = false;
+            function scratchAt(clientX, clientY) {
+                const rect = sc.getBoundingClientRect();
+                sctx.globalCompositeOperation = "destination-out";
+                sctx.beginPath(); sctx.arc(clientX - rect.left, clientY - rect.top, 22, 0, Math.PI * 2); sctx.fill();
+                if (!scratchRevealed) {
+                    const data = sctx.getImageData(0, 0, sc.width, sc.height).data;
+                    let transparent = 0;
+                    for (let i = 3; i < data.length; i += 16) if (data[i] === 0) transparent++;
+                    if (transparent / (data.length / 16) > 0.45) {
+                        scratchRevealed = true; sc.style.transition = "opacity 0.35s"; sc.style.opacity = "0";
+                        btn.disabled = false; btn.style.opacity = "1"; btn.innerText = "ไปด่านที่ 7 (ชาร์จพลัง) 🔋";
+                        launchFirework(cw * 0.5, ch * 0.3, true);
+                    }
+                }
+            }
+            sc.onpointerdown = (e) => { drawing = true; scratchAt(e.clientX, e.clientY); };
+            sc.onpointermove = (e) => { if (drawing) scratchAt(e.clientX, e.clientY); };
+            window.addEventListener("pointerup", () => { drawing = false; });
+        }
+
+        /* ด่าน 7: ชาร์จพลังรัก */
+        let chargeVal = 0;
+        function resetCharge() {
+            chargeVal = 0;
+            document.getElementById("charge-fill").style.width = "0%";
+            document.getElementById("charge-text").innerText = "พลังรักตอนนี้: 0%";
+            const btn = document.getElementById("to-buffet-btn");
+            btn.disabled = true; btn.style.opacity = "0.55"; btn.innerText = "ชาร์จให้เต็มก่อนนะ 🔒";
+        }
+        function pumpLove() {
+            if (chargeVal >= 100) return;
+            chargeVal = Math.min(100, chargeVal + 10);
+            document.getElementById("charge-fill").style.width = chargeVal + "%";
+            document.getElementById("charge-text").innerText = `พลังรักตอนนี้: ${chargeVal}%`;
+            launchFirework(cw * (0.2 + Math.random() * 0.6), ch * 0.3, true);
+            if (chargeVal >= 100) {
+                const btn = document.getElementById("to-buffet-btn");
+                btn.disabled = false; btn.style.opacity = "1"; btn.innerText = "ไปด่านที่ 8 (เปิดกล่อง) 🎁";
+                spawnConfetti(30);
+            }
+        }
+
+        /* ด่าน 8: เปิดกล่อง 3 กล่อง */
+        let openedBoxes = new Set();
+        function resetBoxes() {
+            openedBoxes.clear();
+            document.querySelectorAll("#page-8 .choice-btn").forEach((b) => b.classList.remove("selected"));
+            document.getElementById("box-feedback").innerText = "เปิดแล้ว 0 / 3 กล่อง";
+            const btn = document.getElementById("to-lantern-btn");
+            btn.disabled = true; btn.style.opacity = "0.55"; btn.innerText = "เปิดให้ครบ 3 กล่องก่อนนะ 🔒";
+        }
+        function openBox(btn, reward) {
+            btn.classList.add("selected");
+            openedBoxes.add(reward);
+            document.getElementById("box-feedback").innerText = `เปิดแล้ว ${openedBoxes.size} / 3 กล่อง — ${reward}`;
+            if (openedBoxes.size >= 3) {
+                const nextBtn = document.getElementById("to-lantern-btn");
+                nextBtn.disabled = false; nextBtn.style.opacity = "1"; nextBtn.innerText = "ไปด่านที่ 9 (ปล่อยโคมลอย) 🏮";
+            }
+        }
+
+        /* ด่าน 9: ปล่อยโคมลอยแบบลากขึ้นฟ้าจริง */
+        const dragLantern = document.getElementById("drag-lantern");
+        let lanternsReleased = 0, isDraggingLantern = false, startY = 0, currentOffsetY = 0;
+
+        function resetLanternStage() {
+            lanternsReleased = 0;
+            currentOffsetY = 0;
+            document.getElementById("lantern-num").innerText = "0";
+            dragLantern.style.transform = "translate(-50%, 0)";
+            dragLantern.style.opacity = "1";
+            const btn = document.getElementById("to-wish-btn");
+            btn.disabled = true; btn.style.opacity = "0.55"; btn.innerText = "ปล่อยให้ครบ 5 ดวงก่อนนะ 🔒";
+        }
+
+        function launchActualLantern(clientX, clientY) {
+            const fly = document.createElement("div");
+            fly.className = "flying-lantern";
+            fly.innerText = "🏮";
+            fly.style.left = (clientX || cw * 0.5) + "px";
+            fly.style.top = (clientY || ch * 0.65) + "px";
+            document.body.appendChild(fly);
+            setTimeout(() => fly.remove(), 2400);
+
+            lanternsReleased++;
+            document.getElementById("lantern-num").innerText = String(lanternsReleased);
+            setTimeout(() => launchFirework(clientX || cw * 0.5, ch * 0.24, true), 550);
+
+            if (lanternsReleased >= 5) {
+                const btn = document.getElementById("to-wish-btn");
+                btn.disabled = false; btn.style.opacity = "1"; btn.innerText = "ปลดล็อกคำอวยพรปีใหม่ 2027 🎉";
+                spawnConfetti(38);
+            }
+        }
+
+        dragLantern.addEventListener("pointerdown", (e) => {
+            if (lanternsReleased >= 5) return;
+            isDraggingLantern = true;
+            startY = e.clientY;
+            dragLantern.classList.add("dragging");
+            dragLantern.setPointerCapture(e.pointerId);
+        });
+        dragLantern.addEventListener("pointermove", (e) => {
+            if (!isDraggingLantern) return;
+            const dy = Math.min(0, e.clientY - startY);
+            currentOffsetY = dy;
+            dragLantern.style.transform = `translate(-50%, ${dy}px)`;
+        });
+        function finishLanternDrag() {
+            if (!isDraggingLantern) return;
+            isDraggingLantern = false;
+            dragLantern.classList.remove("dragging");
+            if (currentOffsetY <= -55) {
+                const rect = dragLantern.getBoundingClientRect();
+                launchActualLantern(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            }
+            currentOffsetY = 0;
+            dragLantern.style.transform = "translate(-50%, 0)";
+        }
+        dragLantern.addEventListener("pointerup", finishLanternDrag);
+        dragLantern.addEventListener("pointercancel", finishLanternDrag);
+
+        /* เพลงพื้นหลัง Until I Found You */
+        const bgm = document.getElementById("bgm"), musicBtn = document.getElementById("music-btn");
+        bgm.volume = 0.35;
+        function playMusicSafe() { if (!bgm.paused) return; bgm.play().then(() => { musicBtn.innerText = "🔇 ปิดเพลงคลอ"; }).catch(() => {}); }
+        function toggleMusic() {
+            if (bgm.paused) {
+                bgm.play().then(() => { musicBtn.innerText = "🔇 ปิดเพลงคลอ"; })
+                    .catch(() => alert("ไม่พบไฟล์ until-i-found-you.mp3 ในโฟลเดอร์เดียวกับ index.html ครับ"));
+            } else { bgm.pause(); musicBtn.innerText = "🎵 เปิดเพลงคลอ"; }
+        }
+        document.addEventListener("pointerdown", () => { if (bgm.paused && musicBtn.innerText.includes("เปิดเพลง")) playMusicSafe(); }, { once: true });
+
+        /* เวลาเที่ยงคืน & เปลี่ยนหน้า */
+        let isUnlocked = false, midnightFireworkTriggered = false, typingStarted = false, loveCount = 0;
+        function pad(n) { return String(Math.max(0, n)).padStart(2, "0"); }
+        function triggerMidnightShow() {
+            if (midnightFireworkTriggered) return;
+            midnightFireworkTriggered = true;
+            for (let i = 0; i < 16; i++) setTimeout(() => launchFirework(undefined, undefined, i % 3 === 0), i * 220);
+            spawnConfetti(65);
+        }
+        function checkNewYearTime() {
+            const diff = NEW_YEAR_TARGET - Date.now();
+            const lockedEl = document.getElementById("locked-page");
+            const hasActivePage = Array.from({ length: TOTAL_PAGES }, (_, idx) => idx + 1)
+                .some((i) => !document.getElementById(`page-${i}`).classList.contains("hidden"));
+
+            if (FORCE_UNLOCK_PREVIEW || (!FORCE_LOCK_PREVIEW && diff <= 0)) {
+                if (!FORCE_UNLOCK_PREVIEW) triggerMidnightShow();
+                lockedEl.classList.add("hidden");
+                if (!isUnlocked || !hasActivePage) {
+                    isUnlocked = true;
+                    for (let i = 1; i <= TOTAL_PAGES; i++) document.getElementById(`page-${i}`).classList.add("hidden");
+                    document.getElementById("page-1").classList.remove("hidden");
+                }
+                return;
+            }
+            for (let i = 1; i <= TOTAL_PAGES; i++) document.getElementById(`page-${i}`).classList.add("hidden");
+            lockedEl.classList.remove("hidden");
+            document.getElementById("cd-days").innerText = pad(Math.floor(diff / 86400000));
+            document.getElementById("cd-hours").innerText = pad(Math.floor((diff / 3600000) % 24));
+            document.getElementById("cd-mins").innerText = pad(Math.floor((diff / 60000) % 60));
+            document.getElementById("cd-secs").innerText = pad(Math.floor((diff / 1000) % 60));
+        }
+        function burstPreview() { playMusicSafe(); for (let i = 0; i < 4; i++) setTimeout(() => launchFirework(undefined, undefined, i % 2 === 0), i * 160); }
+
+        function goToPage(pageNum) {
+            if (!isUnlocked && !FORCE_UNLOCK_PREVIEW) return;
+            playMusicSafe();
+            document.getElementById("locked-page").classList.add("hidden");
+            for (let i = 1; i <= TOTAL_PAGES; i++) document.getElementById(`page-${i}`).classList.add("hidden");
+            document.getElementById(`page-${pageNum}`).classList.remove("hidden");
+            for (let i = 0; i < 3; i++) setTimeout(() => launchFirework(undefined, undefined, i === 1), i * 180);
+
+            if (pageNum === 1) document.getElementById("anniv-input").value = "";
+            else if (pageNum === 6) initScratchCard();
+            else if (pageNum === 7) resetCharge();
+            else if (pageNum === 8) resetBoxes();
+            else if (pageNum === 9) resetLanternStage();
+            else if (pageNum === 10) {
+                spawnConfetti(28);
+                if (!typingStarted) { typingStarted = true; typeWriter(wishMessage, "typewriter-text", 38); }
+            }
+        }
+
+        function typeWriter(text, elementId, speed) {
+            let i = 0; const el = document.getElementById(elementId); el.innerHTML = "";
+            function type() { if (i < text.length) { el.innerHTML += text.charAt(i); i++; setTimeout(type, speed); } }
+            type();
+        }
+
+        let lastNoteIdx = -1;
+        function pickRandomNote() {
+            let idx = Math.floor(Math.random() * sweetNotes.length);
+            if (idx === lastNoteIdx) idx = (idx + 1) % sweetNotes.length;
+            lastNoteIdx = idx;
+            document.getElementById("random-note").innerText = sweetNotes[idx];
+            launchFirework(cw * 0.5, ch * 0.28, true);
+        }
+
+        function sendLove() {
+            loveCount++;
+            for (let i = 0; i < 6; i++) setTimeout(() => launchFirework(undefined, undefined, i % 2 === 0), i * 160);
+            spawnConfetti(32);
+            for (let i = 0; i < 14; i++) {
+                setTimeout(() => {
+                    const item = document.createElement("div"); item.className = "floating-item";
+                    item.innerText = ["❤️", "💖", "🎆", "✨", "🥳"][Math.floor(Math.random() * 5)];
+                    item.style.left = Math.random() * 92 + "vw"; document.body.appendChild(item);
+                    setTimeout(() => item.remove(), 3600);
+                }, i * 75);
+            }
+            document.getElementById("love-btn").innerText = `ฉลองแล้ว ${loveCount} รอบ 🎉`;
+        }
+
+        /* พระจันทร์ + ดาว + ดาวตก + พลุหัวใจ + ประกายตามนิ้ว */
+        const canvas = document.getElementById("bg-canvas"), ctx = canvas.getContext("2d");
+        let cw = canvas.width = window.innerWidth, ch = canvas.height = window.innerHeight;
+        let stars = [], shootingStars = [], particles = [], confetti = [], trails = [];
+
+        function initStars() {
+            stars = []; const count = Math.min(130, Math.floor((cw * ch) / 4000));
+            for (let i = 0; i < count; i++) stars.push({ x: Math.random() * cw, y: Math.random() * ch, r: Math.random() * 1.5 + 0.35, alpha: Math.random(), speed: Math.random() * 0.02 + 0.005 });
+        }
+        window.addEventListener("resize", () => { cw = canvas.width = window.innerWidth; ch = canvas.height = window.innerHeight; initStars(); });
+        document.addEventListener("pointermove", (e) => {
+            if (Math.random() > 0.35) return;
+            trails.push({ x: e.clientX, y: e.clientY, vx: (Math.random() - 0.5) * 1.4, vy: (Math.random() - 0.5) * 1.4, size: Math.random() * 2.4 + 1, alpha: 1, color: Math.random() > 0.5 ? "#ffd700" : "#ff9a9e" });
+        });
+        document.addEventListener("pointerdown", (e) => {
+            if (e.target.closest("button") || e.target.closest("input") || e.target.closest("#scratch-canvas") || e.target.closest("#drag-lantern")) return;
+            launchFirework(e.clientX, e.clientY, Math.random() > 0.45);
+        });
+
+        function drawRealisticMoon() {
+            const mx = cw * 0.8, my = Math.min(ch * 0.2, 165), mr = Math.min(cw, ch) * 0.11;
+            const halo = ctx.createRadialGradient(mx, my, mr * 0.6, mx, my, mr * 3.4);
+            halo.addColorStop(0, "rgba(255, 244, 214, 0.28)"); halo.addColorStop(0.5, "rgba(210, 226, 255, 0.08)"); halo.addColorStop(1, "rgba(13, 19, 34, 0)");
+            ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(mx, my, mr * 3.4, 0, Math.PI * 2); ctx.fill();
+            const moonGrad = ctx.createRadialGradient(mx - mr * 0.3, my - mr * 0.3, mr * 0.1, mx, my, mr);
+            moonGrad.addColorStop(0, "#fffdf5"); moonGrad.addColorStop(0.7, "#efe6cf"); moonGrad.addColorStop(1, "#c8bea8");
+            ctx.fillStyle = moonGrad; ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
+            [{ dx: -0.25, dy: -0.1, r: 0.14 }, { dx: 0.22, dy: 0.18, r: 0.19 }, { dx: 0.05, dy: -0.32, r: 0.09 }, { dx: -0.12, dy: 0.32, r: 0.11 }].forEach((cr) => {
+                ctx.fillStyle = "rgba(130, 122, 108, 0.16)"; ctx.beginPath(); ctx.arc(mx + cr.dx * mr, my + cr.dy * mr, cr.r * mr, 0, Math.PI * 2); ctx.fill();
+            });
+        }
+        function createShootingStar() { shootingStars.push({ x: Math.random() * cw, y: Math.random() * (ch * 0.35), len: Math.random() * 80 + 40, speed: Math.random() * 8 + 6, alpha: 1 }); }
+        function launchFirework(targetX, targetY, isHeart = false) {
+            const x = targetX !== undefined ? targetX : Math.random() * cw;
+            const y = targetY !== undefined ? targetY : Math.random() * (ch * 0.48) + 50;
+            const colors = ["#ff4757", "#ffa502", "#2ed573", "#1e90ff", "#ff6b81", "#eccc68", "#a29bfe", "#ffffff"];
+            const color = isHeart ? "#ff6b81" : colors[Math.floor(Math.random() * colors.length)];
+            const count = isHeart ? 52 : 46;
+            for (let i = 0; i < count; i++) {
+                let vx, vy;
+                if (isHeart) {
+                    const t = (Math.PI * 2 / count) * i;
+                    const hx = 16 * Math.pow(Math.sin(t), 3);
+                    const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+                    const scale = 0.24 + Math.random() * 0.06; vx = hx * scale; vy = hy * scale;
+                } else { const angle = (Math.PI * 2 / count) * i; const speed = Math.random() * 4.2 + 1.2; vx = Math.cos(angle) * speed; vy = Math.sin(angle) * speed; }
+                particles.push({ x, y, vx, vy, alpha: 1, color, size: Math.random() * 2 + 1.2, decay: Math.random() * 0.014 + 0.008 });
+            }
+        }
+        function spawnConfetti(amount = 25) {
+            const colors = ["#ffd700", "#ff6b6b", "#4ecdc4", "#ffe66d", "#ff9ff3", "#54a0ff"];
+            for (let i = 0; i < amount; i++) confetti.push({ x: Math.random() * cw, y: -15 - Math.random() * 80, w: Math.random() * 8 + 5, h: Math.random() * 5 + 3, vy: Math.random() * 2.5 + 1.6, vx: (Math.random() - 0.5) * 2, rot: Math.random() * Math.PI * 2, vRot: (Math.random() - 0.5) * 0.16, color: colors[Math.floor(Math.random() * colors.length)], alpha: 1 });
+        }
+        function animate() {
+            ctx.fillStyle = "rgba(11, 14, 24, 0.24)"; ctx.fillRect(0, 0, cw, ch); drawRealisticMoon();
+            stars.forEach((s) => { s.alpha += s.speed; if (s.alpha >= 1 || s.alpha <= 0.1) s.speed *= -1; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`; ctx.fill(); });
+            for (let i = shootingStars.length - 1; i >= 0; i--) { const ss = shootingStars[i]; ss.x += ss.speed; ss.y += ss.speed * 0.5; ss.alpha -= 0.018; ctx.strokeStyle = `rgba(255, 255, 255, ${ss.alpha})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ss.x, ss.y); ctx.lineTo(ss.x - ss.len, ss.y - ss.len * 0.5); ctx.stroke(); if (ss.alpha <= 0) shootingStars.splice(i, 1); }
+            for (let i = trails.length - 1; i >= 0; i--) { const tr = trails[i]; tr.x += tr.vx; tr.y += tr.vy; tr.alpha -= 0.035; ctx.beginPath(); ctx.arc(tr.x, tr.y, tr.size, 0, Math.PI * 2); ctx.fillStyle = tr.color; ctx.globalAlpha = Math.max(tr.alpha, 0); ctx.fill(); if (tr.alpha <= 0) trails.splice(i, 1); }
+            for (let i = particles.length - 1; i >= 0; i--) { const p = particles[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.04; p.alpha -= p.decay; ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fillStyle = p.color; ctx.globalAlpha = Math.max(p.alpha, 0); ctx.fill(); if (p.alpha <= 0) particles.splice(i, 1); }
+            for (let i = confetti.length - 1; i >= 0; i--) { const c = confetti[i]; c.x += c.vx; c.y += c.vy; c.rot += c.vRot; if (c.y > ch * 0.82) c.alpha -= 0.025; ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.rot); ctx.globalAlpha = Math.max(c.alpha, 0); ctx.fillStyle = c.color; ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h); ctx.restore(); if (c.y > ch + 20 || c.alpha <= 0) confetti.splice(i, 1); }
+            ctx.globalAlpha = 1; requestAnimationFrame(animate);
+        }
+        initStars(); animate(); checkNewYearTime();
+        setInterval(checkNewYearTime, 1000);
+        setInterval(() => launchFirework(undefined, undefined, Math.random() > 0.72), 1150);
+        setInterval(createShootingStar, 3300);
+    </script>
+</body>
+</html>
